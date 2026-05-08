@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Divya Spices</title>
 
@@ -23,17 +23,22 @@
       font-family:'Poppins',sans-serif;
       background:#f8f3ea;
       color:#2d1b10;
+      overflow-x:hidden;
     }
 
-    /* ANNOUNCEMENT BAR */
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    /* ANNOUNCEMENT */
 
     .announcement{
       background:linear-gradient(to right,#7a0f12,#b51d23);
       color:white;
       text-align:center;
-      padding:12px;
+      padding:11px 10px;
       font-size:14px;
-      letter-spacing:0.5px;
       font-weight:500;
       overflow:hidden;
       white-space:nowrap;
@@ -58,15 +63,27 @@
     /* NAVBAR */
 
     nav{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:18px 8%;
-      background:rgba(255,255,255,0.95);
+      width:100%;
+      background:rgba(255,255,255,0.96);
       position:sticky;
       top:0;
       z-index:1000;
-      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+      transition:0.4s;
+      box-shadow:0 4px 18px rgba(0,0,0,0.08);
+    }
+
+    nav.hide-nav{
+      transform:translateY(-100%);
+    }
+
+    .nav-container{
+      max-width:1400px;
+      margin:auto;
+      padding:16px 5%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:relative;
     }
 
     .logo{
@@ -74,85 +91,166 @@
       font-size:34px;
       font-weight:700;
       color:#8b1317;
+      letter-spacing:1px;
     }
 
-    .nav-links{
+    .nav-left,
+    .nav-right{
       display:flex;
-      gap:30px;
-      list-style:none;
+      align-items:center;
+      gap:18px;
     }
 
-    .nav-links a{
+    .menu-btn,
+    .search-icon,
+    .cart{
+      font-size:28px;
+      cursor:pointer;
+      color:#2d1b10;
+    }
+
+    .menu-btn{
+      display:none;
+    }
+
+    .desktop-links{
+      display:flex;
+      list-style:none;
+      gap:32px;
+    }
+
+    .desktop-links a{
       text-decoration:none;
       color:#2d1b10;
       font-weight:500;
       transition:0.3s;
+      position:relative;
     }
 
-    .nav-links a:hover{
+    .desktop-links a:hover{
       color:#b8860b;
     }
 
-    .nav-right{
-      display:flex;
-      gap:15px;
-      align-items:center;
+    .desktop-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:#b8860b;
+      transition:0.3s;
     }
 
-    .search-box{
-      padding:10px 15px;
-      border-radius:30px;
-      border:1px solid #d4b36a;
-      outline:none;
+    .desktop-links a:hover::after{
+      width:100%;
     }
 
-    .cart{
-      font-size:24px;
+    /* MOBILE MENU */
+
+    .mobile-menu{
+      position:fixed;
+      top:0;
+      left:-100%;
+      width:280px;
+      height:100vh;
+      background:white;
+      z-index:2000;
+      transition:0.4s;
+      padding:30px 25px;
+      box-shadow:0 0 25px rgba(0,0,0,0.2);
+    }
+
+    .mobile-menu.active{
+      left:0;
+    }
+
+    .close-btn{
+      font-size:34px;
       cursor:pointer;
+      margin-bottom:30px;
+      color:#7a0f12;
     }
 
-    /* HERO SECTION */
+    .mobile-menu ul{
+      list-style:none;
+    }
+
+    .mobile-menu ul li{
+      margin:25px 0;
+    }
+
+    .mobile-menu ul li a{
+      text-decoration:none;
+      color:#2d1b10;
+      font-size:18px;
+      font-weight:600;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      opacity:0;
+      visibility:hidden;
+      transition:0.3s;
+      z-index:1500;
+    }
+
+    .overlay.active{
+      opacity:1;
+      visibility:visible;
+    }
+
+    /* HERO */
 
     .hero{
-      min-height:90vh;
+      min-height:92vh;
       display:flex;
       align-items:center;
       justify-content:center;
-      padding:60px 8%;
+      padding:80px 5%;
+      text-align:center;
+      color:white;
+
       background:
       linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
       url('https://images.unsplash.com/photo-1532336414038-cf19250c5757?q=80&w=1600&auto=format&fit=crop');
 
       background-size:cover;
       background-position:center;
-      color:white;
-      text-align:center;
+    }
+
+    .hero-content{
+      width:100%;
+      max-width:950px;
     }
 
     .hero-content h1{
       font-family:'Cinzel',serif;
-      font-size:70px;
-      margin-bottom:20px;
-      line-height:1.2;
+      font-size:72px;
+      line-height:1.1;
+      margin-bottom:25px;
+      white-space:nowrap;
     }
 
     .hero-content p{
       font-size:20px;
-      max-width:750px;
+      line-height:1.9;
+      max-width:760px;
       margin:auto;
-      line-height:1.8;
     }
 
     .hero-buttons{
-      margin-top:35px;
+      margin-top:40px;
       display:flex;
       justify-content:center;
-      gap:20px;
+      gap:18px;
       flex-wrap:wrap;
     }
 
     .btn{
-      padding:14px 32px;
+      padding:14px 34px;
       border-radius:40px;
       border:none;
       font-size:16px;
@@ -160,6 +258,9 @@
       cursor:pointer;
       transition:0.3s;
       text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
     }
 
     .primary-btn{
@@ -172,9 +273,9 @@
     }
 
     .secondary-btn{
-      background:transparent;
       border:2px solid white;
       color:white;
+      background:transparent;
     }
 
     .secondary-btn:hover{
@@ -186,12 +287,12 @@
 
     .section-title{
       text-align:center;
-      margin-bottom:60px;
+      margin-bottom:65px;
     }
 
     .section-title h2{
       font-family:'Cinzel',serif;
-      font-size:48px;
+      font-size:50px;
       color:#7a0f12;
       margin-bottom:15px;
     }
@@ -204,53 +305,53 @@
     /* PRODUCTS */
 
     .products{
-      padding:100px 8%;
+      padding:100px 5%;
     }
 
     .product-grid{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(280px,320px));
-      gap:35px;
+      grid-template-columns:repeat(3, minmax(280px, 340px));
       justify-content:center;
+      gap:35px;
     }
 
     .product-card{
       background:white;
       border-radius:25px;
       overflow:hidden;
-      box-shadow:0 8px 30px rgba(0,0,0,0.08);
-      transition:0.3s;
       position:relative;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:0.35s;
     }
 
     .product-card:hover{
       transform:translateY(-8px);
-      box-shadow:0 15px 40px rgba(0,0,0,0.12);
+      box-shadow:0 18px 40px rgba(0,0,0,0.12);
     }
 
-    .product-card img{
-      width:100%;
-      height:340px;
-      object-fit:contain;
-      background:white;
-      padding:15px;
-      transition:0.3s;
-    }
-
-    .product-card:hover img{
-      transform:scale(1.03);
+    .product-card:last-child{
+      grid-column:2/3;
     }
 
     .product-badge{
       position:absolute;
-      top:15px;
-      left:15px;
+      top:16px;
+      left:16px;
       background:linear-gradient(to right,#b8860b,#e7c46d);
       color:#2d1b10;
       padding:6px 14px;
       border-radius:30px;
       font-size:12px;
       font-weight:700;
+      z-index:5;
+    }
+
+    .product-card img{
+      width:100%;
+      height:330px;
+      object-fit:contain;
+      background:white;
+      padding:20px;
     }
 
     .product-info{
@@ -260,40 +361,41 @@
 
     .product-info h3{
       font-size:26px;
-      margin-bottom:10px;
       color:#7a0f12;
-    }
-
-    .product-info p{
-      color:#666;
-      margin-bottom:18px;
-      line-height:1.6;
+      margin-bottom:10px;
     }
 
     .rating{
       color:#f4b400;
-      margin-bottom:15px;
+      margin-bottom:14px;
       font-size:18px;
+    }
+
+    .product-info p{
+      color:#666;
+      line-height:1.7;
+      margin-bottom:18px;
+      font-size:15px;
     }
 
     .quantity-select{
       width:100%;
-      padding:12px;
+      padding:13px;
       border-radius:12px;
       border:1px solid #d4b36a;
-      margin-bottom:18px;
-      outline:none;
-      font-size:15px;
+      margin-bottom:15px;
       background:#fff8ee;
-      font-weight:500;
+      font-size:15px;
+      outline:none;
       cursor:pointer;
+      font-weight:500;
     }
 
     .delivery-text{
-      font-size:13px;
       color:#0a7d32;
+      font-size:13px;
       font-weight:600;
-      margin-bottom:15px;
+      margin-bottom:18px;
     }
 
     .product-actions{
@@ -311,30 +413,30 @@
     }
 
     .quick-btn:hover{
-      background:#5c090c;
+      background:#5b0a0d;
     }
 
     /* WHY US */
 
     .why-us{
-      padding:100px 8%;
+      padding:100px 5%;
       background:white;
     }
 
     .features{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
       gap:30px;
       margin-top:50px;
     }
 
     .feature-box{
       background:#fff8ee;
-      padding:40px 25px;
+      border:1px solid #f1dfb4;
       border-radius:22px;
+      padding:40px 25px;
       text-align:center;
       transition:0.3s;
-      border:1px solid #f1dfb4;
     }
 
     .feature-box:hover{
@@ -342,22 +444,27 @@
     }
 
     .feature-icon{
-      font-size:48px;
+      font-size:50px;
       margin-bottom:20px;
     }
 
     .feature-box h3{
       margin-bottom:15px;
       color:#7a0f12;
+      font-size:24px;
+    }
+
+    .feature-box p{
+      line-height:1.7;
     }
 
     /* COMBO */
 
     .combo{
-      padding:100px 8%;
-      background:linear-gradient(to right,#7a0f12,#b51d23);
-      color:white;
+      padding:100px 5%;
       text-align:center;
+      color:white;
+      background:linear-gradient(to right,#7a0f12,#b51d23);
     }
 
     .combo h2{
@@ -367,24 +474,24 @@
     }
 
     .combo p{
-      max-width:700px;
+      max-width:760px;
       margin:auto;
       line-height:1.8;
       font-size:18px;
     }
 
     .combo-products{
+      margin-top:50px;
       display:flex;
       justify-content:center;
-      gap:20px;
       flex-wrap:wrap;
-      margin-top:50px;
+      gap:20px;
     }
 
     .combo-products div{
-      background:rgba(255,255,255,0.1);
+      background:rgba(255,255,255,0.12);
       padding:18px 30px;
-      border-radius:15px;
+      border-radius:16px;
       backdrop-filter:blur(10px);
       font-weight:600;
     }
@@ -392,13 +499,12 @@
     /* CONTACT */
 
     .contact{
-      padding:100px 8%;
-      background:#f8f3ea;
+      padding:100px 5%;
     }
 
     .contact-container{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
       gap:50px;
       align-items:center;
     }
@@ -411,8 +517,8 @@
     }
 
     .contact-info p{
+      line-height:1.9;
       margin-bottom:18px;
-      line-height:1.8;
       color:#5c4a3d;
     }
 
@@ -420,23 +526,23 @@
       background:white;
       padding:40px;
       border-radius:25px;
-      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
     }
 
     .contact-form input,
     .contact-form textarea{
       width:100%;
       padding:15px;
-      margin-bottom:20px;
       border-radius:12px;
       border:1px solid #ddd;
+      margin-bottom:20px;
       font-size:15px;
       outline:none;
     }
 
     .contact-form textarea{
-      height:140px;
       resize:none;
+      height:140px;
     }
 
     /* FOOTER */
@@ -445,88 +551,211 @@
       background:#2d1b10;
       color:white;
       text-align:center;
-      padding:30px;
+      padding:35px 20px;
     }
 
     footer h3{
       font-family:'Cinzel',serif;
-      font-size:32px;
-      margin-bottom:12px;
+      font-size:34px;
+      margin-bottom:10px;
     }
 
     footer p{
       color:#d6c9b5;
+      line-height:1.8;
     }
 
     /* WHATSAPP */
 
     .whatsapp{
       position:fixed;
-      right:25px;
-      bottom:25px;
-      background:#25D366;
+      right:20px;
+      bottom:20px;
       width:60px;
       height:60px;
       border-radius:50%;
+      background:#25D366;
+      color:white;
       display:flex;
       align-items:center;
       justify-content:center;
-      font-size:30px;
-      color:white;
       text-decoration:none;
-      box-shadow:0 8px 25px rgba(0,0,0,0.2);
-      z-index:1000;
+      font-size:30px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.25);
+      z-index:999;
+    }
+
+    /* TABLET */
+
+    @media(max-width:1100px){
+
+      .product-grid{
+        grid-template-columns:repeat(2,minmax(260px,340px));
+      }
+
+      .product-card:last-child{
+        grid-column:auto;
+      }
+
+      .hero-content h1{
+        font-size:58px;
+      }
+
     }
 
     /* MOBILE */
 
-    @media(max-width:900px){
+    @media(max-width:768px){
 
-      nav{
-        flex-direction:column;
-        gap:20px;
+      .menu-btn{
+        display:block;
+      }
+
+      .desktop-links{
+        display:none;
+      }
+
+      .logo{
+        font-size:28px;
+      }
+
+      .hero{
+        min-height:85vh;
+        padding:60px 20px;
       }
 
       .hero-content h1{
-        font-size:48px;
-      }
-
-      .section-title h2,
-      .combo h2,
-      .contact-info h2{
-        font-size:38px;
-      }
-
-    }
-
-    @media(max-width:600px){
-
-      .hero-content h1{
-        font-size:38px;
+        font-size:28px;
+        white-space:nowrap;
       }
 
       .hero-content p{
-        font-size:16px;
+        font-size:15px;
+        line-height:1.8;
+        max-width:100%;
       }
 
-      .nav-links{
-        gap:15px;
-        flex-wrap:wrap;
-        justify-content:center;
+      .hero-buttons{
+        gap:14px;
       }
 
-      .section-title h2,
-      .combo h2,
-      .contact-info h2{
-        font-size:30px;
+      .btn{
+        padding:13px 24px;
+        font-size:14px;
+      }
+
+      .section-title{
+        margin-bottom:45px;
+      }
+
+      .section-title h2{
+        font-size:34px;
+      }
+
+      .section-title p{
+        font-size:15px;
+      }
+
+      .products,
+      .why-us,
+      .combo,
+      .contact{
+        padding:75px 20px;
+      }
+
+      .product-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:18px;
+      }
+
+      .product-card img{
+        height:170px;
+        padding:12px;
+      }
+
+      .product-info{
+        padding:16px;
+      }
+
+      .product-info h3{
+        font-size:18px;
+      }
+
+      .product-info p{
+        font-size:13px;
+      }
+
+      .quantity-select{
+        padding:10px;
+        font-size:13px;
       }
 
       .product-actions{
         flex-direction:column;
       }
 
-      .search-box{
+      .product-actions .btn{
         width:100%;
+      }
+
+      .combo h2,
+      .contact-info h2{
+        font-size:34px;
+      }
+
+      .combo p,
+      .contact-info p{
+        font-size:15px;
+      }
+
+      .contact-form{
+        padding:25px;
+      }
+
+      .feature-box{
+        padding:30px 20px;
+      }
+
+      .whatsapp{
+        width:55px;
+        height:55px;
+        font-size:28px;
+      }
+
+    }
+
+    @media(max-width:480px){
+
+      .hero-content h1{
+        font-size:22px;
+      }
+
+      .product-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .product-card img{
+        height:140px;
+      }
+
+      .product-info h3{
+        font-size:16px;
+      }
+
+      .rating{
+        font-size:14px;
+      }
+
+      .product-info p{
+        font-size:12px;
+      }
+
+      .quantity-select{
+        font-size:12px;
+      }
+
+      .btn{
+        font-size:12px;
       }
 
     }
@@ -535,6 +764,24 @@
 </head>
 
 <body>
+
+  <!-- MOBILE MENU -->
+
+  <div class="mobile-menu" id="mobileMenu">
+
+    <div class="close-btn" id="closeBtn">✕</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#why">Why Divya?</a></li>
+      <li><a href="#combo">Combo Pack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </div>
+
+  <div class="overlay" id="overlay"></div>
 
   <!-- ANNOUNCEMENT -->
 
@@ -546,21 +793,29 @@
 
   <!-- NAVBAR -->
 
-  <nav>
+  <nav id="navbar">
 
-    <div class="logo">DIVYA</div>
+    <div class="nav-container">
 
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#products">Shop</a></li>
-      <li><a href="#why">Why Divya?</a></li>
-      <li><a href="#combo">Combo Pack</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+      <div class="nav-left">
+        <div class="menu-btn" id="menuBtn">☰</div>
+      </div>
 
-    <div class="nav-right">
-      <input type="text" class="search-box" placeholder="🔍 Search">
-      <div class="cart">🛒</div>
+      <div class="logo">DIVYA</div>
+
+      <ul class="desktop-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#why">Why Divya?</a></li>
+        <li><a href="#combo">Combo Pack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="search-icon">⌕</div>
+        <div class="cart">🛒</div>
+      </div>
+
     </div>
 
   </nav>
@@ -598,7 +853,7 @@
 
     <div class="product-grid">
 
-      <!-- DHANIYA -->
+      <!-- PRODUCT 1 -->
 
       <div class="product-card">
 
@@ -633,9 +888,10 @@
           </div>
 
         </div>
+
       </div>
 
-      <!-- JEERA -->
+      <!-- PRODUCT 2 -->
 
       <div class="product-card">
 
@@ -670,9 +926,10 @@
           </div>
 
         </div>
+
       </div>
 
-      <!-- HALDI -->
+      <!-- PRODUCT 3 -->
 
       <div class="product-card">
 
@@ -707,9 +964,10 @@
           </div>
 
         </div>
+
       </div>
 
-      <!-- LAL MIRCH -->
+      <!-- PRODUCT 4 -->
 
       <div class="product-card">
 
@@ -744,6 +1002,7 @@
           </div>
 
         </div>
+
       </div>
 
     </div>
@@ -836,7 +1095,9 @@
       <div class="contact-form">
 
         <input type="text" placeholder="Your Name">
+
         <input type="email" placeholder="Your Email">
+
         <input type="text" placeholder="Phone Number">
 
         <textarea placeholder="Write Your Message"></textarea>
@@ -871,9 +1132,11 @@
     💬
   </a>
 
-  <!-- ANNOUNCEMENT SCRIPT -->
+  <!-- JAVASCRIPT -->
 
   <script>
+
+    /* ANNOUNCEMENT */
 
     const announcements = [
       "✨ No Artificial Colors or Preservatives ✨",
@@ -883,22 +1146,1284 @@
       "❤️ Shuddhta Jo Dil Se Aaye ❤️"
     ];
 
-    const announcementText = document.getElementById("announcement-text");
+    const announcementText =
+    document.getElementById("announcement-text");
 
     function changeAnnouncement(){
 
-      const randomIndex = Math.floor(Math.random() * announcements.length);
+      const randomIndex =
+      Math.floor(Math.random() * announcements.length);
 
       announcementText.style.opacity = 0;
 
       setTimeout(() => {
-        announcementText.innerText = announcements[randomIndex];
+
+        announcementText.innerText =
+        announcements[randomIndex];
+
         announcementText.style.opacity = 1;
-      }, 300);
+
+      },300);
 
     }
 
     setInterval(changeAnnouncement,3000);
+
+    /* MOBILE MENU */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const closeBtn = document.getElementById("closeBtn");
+    const overlay = document.getElementById("overlay");
+
+    menuBtn.onclick = () => {
+      mobileMenu.classList.add("active");
+      overlay.classList.add("active");
+    };
+
+    closeBtn.onclick = () => {
+      mobileMenu.classList.remove("active");
+      overlay.classList.remove("active");
+    };
+
+    overlay.onclick = () => {
+      mobileMenu.classList.remove("active");
+      overlay.classList.remove("active");
+    };
+
+    /* NAVBAR HIDE ON SCROLL */
+
+    let lastScroll = 0;
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+
+      const currentScroll = window.pageYOffset;
+
+      if(currentScroll > lastScroll){
+        navbar.classList.add("hide-nav");
+      } else{
+        navbar.classList.remove("hide-nav");
+      }
+
+      lastScroll = currentScroll;
+
+    });
+
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Divya Spices</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f8f3ea;
+      color:#2d1b10;
+      overflow-x:hidden;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    /* ANNOUNCEMENT */
+
+    .announcement{
+      background:linear-gradient(to right,#7a0f12,#b51d23);
+      color:white;
+      text-align:center;
+      padding:11px 10px;
+      font-size:14px;
+      font-weight:500;
+      overflow:hidden;
+      white-space:nowrap;
+    }
+
+    #announcement-text{
+      display:inline-block;
+      animation:fadeText 0.5s ease;
+    }
+
+    @keyframes fadeText{
+      from{
+        opacity:0;
+        transform:translateY(-5px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      background:rgba(255,255,255,0.96);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      transition:0.4s;
+      box-shadow:0 4px 18px rgba(0,0,0,0.08);
+    }
+
+    nav.hide-nav{
+      transform:translateY(-100%);
+    }
+
+    .nav-container{
+      max-width:1400px;
+      margin:auto;
+      padding:16px 5%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:relative;
+    }
+
+    .logo{
+      font-family:'Cinzel',serif;
+      font-size:34px;
+      font-weight:700;
+      color:#8b1317;
+      letter-spacing:1px;
+    }
+
+    .nav-left,
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .menu-btn,
+    .search-icon,
+    .cart{
+      font-size:28px;
+      cursor:pointer;
+      color:#2d1b10;
+    }
+
+    .menu-btn{
+      display:none;
+    }
+
+    .desktop-links{
+      display:flex;
+      list-style:none;
+      gap:32px;
+    }
+
+    .desktop-links a{
+      text-decoration:none;
+      color:#2d1b10;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .desktop-links a:hover{
+      color:#b8860b;
+    }
+
+    .desktop-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:#b8860b;
+      transition:0.3s;
+    }
+
+    .desktop-links a:hover::after{
+      width:100%;
+    }
+
+    /* MOBILE MENU */
+
+    .mobile-menu{
+      position:fixed;
+      top:0;
+      left:-100%;
+      width:280px;
+      height:100vh;
+      background:white;
+      z-index:2000;
+      transition:0.4s;
+      padding:30px 25px;
+      box-shadow:0 0 25px rgba(0,0,0,0.2);
+    }
+
+    .mobile-menu.active{
+      left:0;
+    }
+
+    .close-btn{
+      font-size:34px;
+      cursor:pointer;
+      margin-bottom:30px;
+      color:#7a0f12;
+    }
+
+    .mobile-menu ul{
+      list-style:none;
+    }
+
+    .mobile-menu ul li{
+      margin:25px 0;
+    }
+
+    .mobile-menu ul li a{
+      text-decoration:none;
+      color:#2d1b10;
+      font-size:18px;
+      font-weight:600;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      opacity:0;
+      visibility:hidden;
+      transition:0.3s;
+      z-index:1500;
+    }
+
+    .overlay.active{
+      opacity:1;
+      visibility:visible;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:92vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:80px 5%;
+      text-align:center;
+      color:white;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1532336414038-cf19250c5757?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content{
+      width:100%;
+      max-width:950px;
+    }
+
+    .hero-content h1{
+      font-family:'Cinzel',serif;
+      font-size:72px;
+      line-height:1.1;
+      margin-bottom:25px;
+      white-space:nowrap;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      line-height:1.9;
+      max-width:760px;
+      margin:auto;
+    }
+
+    .hero-buttons{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 34px;
+      border-radius:40px;
+      border:none;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .primary-btn{
+      background:linear-gradient(to right,#c79b37,#e7c46d);
+      color:#2d1b10;
+    }
+
+    .primary-btn:hover{
+      transform:translateY(-3px);
+    }
+
+    .secondary-btn{
+      border:2px solid white;
+      color:white;
+      background:transparent;
+    }
+
+    .secondary-btn:hover{
+      background:white;
+      color:#2d1b10;
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      margin-bottom:65px;
+    }
+
+    .section-title h2{
+      font-family:'Cinzel',serif;
+      font-size:50px;
+      color:#7a0f12;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#5c4a3d;
+      font-size:18px;
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      padding:100px 5%;
+    }
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(280px, 340px));
+      justify-content:center;
+      gap:35px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      position:relative;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:0.35s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 18px 40px rgba(0,0,0,0.12);
+    }
+
+    .product-card:last-child{
+      grid-column:2/3;
+    }
+
+    .product-badge{
+      position:absolute;
+      top:16px;
+      left:16px;
+      background:linear-gradient(to right,#b8860b,#e7c46d);
+      color:#2d1b10;
+      padding:6px 14px;
+      border-radius:30px;
+      font-size:12px;
+      font-weight:700;
+      z-index:5;
+    }
+
+    .product-card img{
+      width:100%;
+      height:330px;
+      object-fit:contain;
+      background:white;
+      padding:20px;
+    }
+
+    .product-info{
+      padding:25px;
+      text-align:center;
+    }
+
+    .product-info h3{
+      font-size:26px;
+      color:#7a0f12;
+      margin-bottom:10px;
+    }
+
+    .rating{
+      color:#f4b400;
+      margin-bottom:14px;
+      font-size:18px;
+    }
+
+    .product-info p{
+      color:#666;
+      line-height:1.7;
+      margin-bottom:18px;
+      font-size:15px;
+    }
+
+    .quantity-select{
+      width:100%;
+      padding:13px;
+      border-radius:12px;
+      border:1px solid #d4b36a;
+      margin-bottom:15px;
+      background:#fff8ee;
+      font-size:15px;
+      outline:none;
+      cursor:pointer;
+      font-weight:500;
+    }
+
+    .delivery-text{
+      color:#0a7d32;
+      font-size:13px;
+      font-weight:600;
+      margin-bottom:18px;
+    }
+
+    .product-actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .product-actions button{
+      flex:1;
+    }
+
+    .quick-btn{
+      background:#7a0f12;
+      color:white;
+    }
+
+    .quick-btn:hover{
+      background:#5b0a0d;
+    }
+
+    /* WHY US */
+
+    .why-us{
+      padding:100px 5%;
+      background:white;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:30px;
+      margin-top:50px;
+    }
+
+    .feature-box{
+      background:#fff8ee;
+      border:1px solid #f1dfb4;
+      border-radius:22px;
+      padding:40px 25px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .feature-box:hover{
+      transform:translateY(-5px);
+    }
+
+    .feature-icon{
+      font-size:50px;
+      margin-bottom:20px;
+    }
+
+    .feature-box h3{
+      margin-bottom:15px;
+      color:#7a0f12;
+      font-size:24px;
+    }
+
+    .feature-box p{
+      line-height:1.7;
+    }
+
+    /* COMBO */
+
+    .combo{
+      padding:100px 5%;
+      text-align:center;
+      color:white;
+      background:linear-gradient(to right,#7a0f12,#b51d23);
+    }
+
+    .combo h2{
+      font-family:'Cinzel',serif;
+      font-size:52px;
+      margin-bottom:20px;
+    }
+
+    .combo p{
+      max-width:760px;
+      margin:auto;
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    .combo-products{
+      margin-top:50px;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .combo-products div{
+      background:rgba(255,255,255,0.12);
+      padding:18px 30px;
+      border-radius:16px;
+      backdrop-filter:blur(10px);
+      font-weight:600;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      padding:100px 5%;
+    }
+
+    .contact-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:50px;
+      align-items:center;
+    }
+
+    .contact-info h2{
+      font-family:'Cinzel',serif;
+      font-size:48px;
+      color:#7a0f12;
+      margin-bottom:25px;
+    }
+
+    .contact-info p{
+      line-height:1.9;
+      margin-bottom:18px;
+      color:#5c4a3d;
+    }
+
+    .contact-form{
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:15px;
+      border-radius:12px;
+      border:1px solid #ddd;
+      margin-bottom:20px;
+      font-size:15px;
+      outline:none;
+    }
+
+    .contact-form textarea{
+      resize:none;
+      height:140px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#2d1b10;
+      color:white;
+      text-align:center;
+      padding:35px 20px;
+    }
+
+    footer h3{
+      font-family:'Cinzel',serif;
+      font-size:34px;
+      margin-bottom:10px;
+    }
+
+    footer p{
+      color:#d6c9b5;
+      line-height:1.8;
+    }
+
+    /* WHATSAPP */
+
+    .whatsapp{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      background:#25D366;
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      font-size:30px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.25);
+      z-index:999;
+    }
+
+    /* TABLET */
+
+    @media(max-width:1100px){
+
+      .product-grid{
+        grid-template-columns:repeat(2,minmax(260px,340px));
+      }
+
+      .product-card:last-child{
+        grid-column:auto;
+      }
+
+      .hero-content h1{
+        font-size:58px;
+      }
+
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .menu-btn{
+        display:block;
+      }
+
+      .desktop-links{
+        display:none;
+      }
+
+      .logo{
+        font-size:28px;
+      }
+
+      .hero{
+        min-height:85vh;
+        padding:60px 20px;
+      }
+
+      .hero-content h1{
+        font-size:28px;
+        white-space:nowrap;
+      }
+
+      .hero-content p{
+        font-size:15px;
+        line-height:1.8;
+        max-width:100%;
+      }
+
+      .hero-buttons{
+        gap:14px;
+      }
+
+      .btn{
+        padding:13px 24px;
+        font-size:14px;
+      }
+
+      .section-title{
+        margin-bottom:45px;
+      }
+
+      .section-title h2{
+        font-size:34px;
+      }
+
+      .section-title p{
+        font-size:15px;
+      }
+
+      .products,
+      .why-us,
+      .combo,
+      .contact{
+        padding:75px 20px;
+      }
+
+      .product-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:18px;
+      }
+
+      .product-card img{
+        height:170px;
+        padding:12px;
+      }
+
+      .product-info{
+        padding:16px;
+      }
+
+      .product-info h3{
+        font-size:18px;
+      }
+
+      .product-info p{
+        font-size:13px;
+      }
+
+      .quantity-select{
+        padding:10px;
+        font-size:13px;
+      }
+
+      .product-actions{
+        flex-direction:column;
+      }
+
+      .product-actions .btn{
+        width:100%;
+      }
+
+      .combo h2,
+      .contact-info h2{
+        font-size:34px;
+      }
+
+      .combo p,
+      .contact-info p{
+        font-size:15px;
+      }
+
+      .contact-form{
+        padding:25px;
+      }
+
+      .feature-box{
+        padding:30px 20px;
+      }
+
+      .whatsapp{
+        width:55px;
+        height:55px;
+        font-size:28px;
+      }
+
+    }
+
+    @media(max-width:480px){
+
+      .hero-content h1{
+        font-size:22px;
+      }
+
+      .product-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .product-card img{
+        height:140px;
+      }
+
+      .product-info h3{
+        font-size:16px;
+      }
+
+      .rating{
+        font-size:14px;
+      }
+
+      .product-info p{
+        font-size:12px;
+      }
+
+      .quantity-select{
+        font-size:12px;
+      }
+
+      .btn{
+        font-size:12px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE MENU -->
+
+  <div class="mobile-menu" id="mobileMenu">
+
+    <div class="close-btn" id="closeBtn">✕</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#why">Why Divya?</a></li>
+      <li><a href="#combo">Combo Pack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ANNOUNCEMENT -->
+
+  <div class="announcement">
+    <span id="announcement-text">
+      ✨ Free Delivery on Orders Above ₹499 ✨
+    </span>
+  </div>
+
+  <!-- NAVBAR -->
+
+  <nav id="navbar">
+
+    <div class="nav-container">
+
+      <div class="nav-left">
+        <div class="menu-btn" id="menuBtn">☰</div>
+      </div>
+
+      <div class="logo">DIVYA</div>
+
+      <ul class="desktop-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#why">Why Divya?</a></li>
+        <li><a href="#combo">Combo Pack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="search-icon">⌕</div>
+        <div class="cart">🛒</div>
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>Shuddhta Jo Dil Se Aaye</h1>
+
+      <p>
+        Experience the authentic aroma and rich taste of premium Indian spices.
+        Crafted with purity, packed with freshness, and made for every Indian kitchen.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#products" class="btn primary-btn">Shop Now</a>
+        <a href="#contact" class="btn secondary-btn">Contact Us</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCTS -->
+
+  <section class="products" id="products">
+
+    <div class="section-title">
+      <h2>Our Premium Products</h2>
+      <p>Freshly packed spices with rich aroma and authentic flavor.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- PRODUCT 1 -->
+
+      <div class="product-card">
+
+        <div class="product-badge">BEST SELLER</div>
+
+        <img src="Dhaniya Powder.jpeg" alt="Dhaniya Powder">
+
+        <div class="product-info">
+
+          <h3>Dhaniya Powder</h3>
+
+          <div class="rating">★★★★★</div>
+
+          <p>
+            Fresh coriander powder packed hygienically to preserve natural aroma and taste.
+          </p>
+
+          <select class="quantity-select">
+            <option>Select Quantity</option>
+            <option>100g - ₹89</option>
+            <option>200g - ₹159</option>
+            <option>500g - ₹349</option>
+          </select>
+
+          <div class="delivery-text">
+            🚚 Free Delivery Above ₹499
+          </div>
+
+          <div class="product-actions">
+            <button class="btn primary-btn">Add To Cart</button>
+            <button class="btn quick-btn">Buy Now</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PRODUCT 2 -->
+
+      <div class="product-card">
+
+        <div class="product-badge">PREMIUM</div>
+
+        <img src="Cumin Seeds.jpeg" alt="Jeera">
+
+        <div class="product-info">
+
+          <h3>Premium Jeera</h3>
+
+          <div class="rating">★★★★★</div>
+
+          <p>
+            Handpicked cumin seeds with bold aroma and superior quality for every meal.
+          </p>
+
+          <select class="quantity-select">
+            <option>Select Quantity</option>
+            <option>100g - ₹119</option>
+            <option>200g - ₹219</option>
+            <option>500g - ₹499</option>
+          </select>
+
+          <div class="delivery-text">
+            🚚 Free Delivery Above ₹499
+          </div>
+
+          <div class="product-actions">
+            <button class="btn primary-btn">Add To Cart</button>
+            <button class="btn quick-btn">Buy Now</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PRODUCT 3 -->
+
+      <div class="product-card">
+
+        <div class="product-badge">PURE</div>
+
+        <img src="Turmeric.jpeg" alt="Haldi Powder">
+
+        <div class="product-info">
+
+          <h3>Haldi Powder</h3>
+
+          <div class="rating">★★★★★</div>
+
+          <p>
+            Pure turmeric powder known for its rich color, freshness, and natural goodness.
+          </p>
+
+          <select class="quantity-select">
+            <option>Select Quantity</option>
+            <option>100g - ₹99</option>
+            <option>200g - ₹179</option>
+            <option>500g - ₹399</option>
+          </select>
+
+          <div class="delivery-text">
+            🚚 Free Delivery Above ₹499
+          </div>
+
+          <div class="product-actions">
+            <button class="btn primary-btn">Add To Cart</button>
+            <button class="btn quick-btn">Buy Now</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PRODUCT 4 -->
+
+      <div class="product-card">
+
+        <div class="product-badge">HOT</div>
+
+        <img src="Red Chilli.jpeg" alt="Lal Mirch Powder">
+
+        <div class="product-info">
+
+          <h3>Lal Mirch Powder</h3>
+
+          <div class="rating">★★★★★</div>
+
+          <p>
+            Premium red chilli powder with vibrant color and authentic spicy flavor.
+          </p>
+
+          <select class="quantity-select">
+            <option>Select Quantity</option>
+            <option>100g - ₹109</option>
+            <option>200g - ₹199</option>
+            <option>500g - ₹449</option>
+          </select>
+
+          <div class="delivery-text">
+            🚚 Free Delivery Above ₹499
+          </div>
+
+          <div class="product-actions">
+            <button class="btn primary-btn">Add To Cart</button>
+            <button class="btn quick-btn">Buy Now</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WHY US -->
+
+  <section class="why-us" id="why">
+
+    <div class="section-title">
+      <h2>Why Choose Divya?</h2>
+      <p>Delivering purity and taste to every Indian kitchen.</p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature-box">
+        <div class="feature-icon">🌿</div>
+        <h3>100% Pure</h3>
+        <p>Made using premium quality ingredients without artificial colors.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon">✨</div>
+        <h3>Freshly Packed</h3>
+        <p>Hygienically sealed packaging that preserves aroma and freshness.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon">🔥</div>
+        <h3>Rich Aroma</h3>
+        <p>Authentic Indian spices carefully selected for strong flavor.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon">❤️</div>
+        <h3>Trusted Quality</h3>
+        <p>Prepared with care to bring delicious taste to every home.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COMBO -->
+
+  <section class="combo" id="combo">
+
+    <h2>Kitchen Essentials Combo</h2>
+
+    <p>
+      Bring home the complete spice combo with Dhaniya Powder,
+      Jeera, Haldi Powder, and Lal Mirch Powder.
+    </p>
+
+    <div class="combo-products">
+      <div>Dhaniya Powder</div>
+      <div>Premium Jeera</div>
+      <div>Haldi Powder</div>
+      <div>Lal Mirch Powder</div>
+    </div>
+
+    <div style="margin-top:40px;">
+      <button class="btn primary-btn">Order Combo Pack</button>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <div class="contact-container">
+
+      <div class="contact-info">
+
+        <h2>Contact Divya</h2>
+
+        <p>
+          We are committed to bringing authentic Indian spices with purity and freshness.
+        </p>
+
+        <p><strong>📞 Phone:</strong> +91 98765 43210</p>
+        <p><strong>📧 Email:</strong> divyaspices@gmail.com</p>
+        <p><strong>📍 Address:</strong> Bahadurgarh, Haryana, India</p>
+
+      </div>
+
+      <div class="contact-form">
+
+        <input type="text" placeholder="Your Name">
+
+        <input type="email" placeholder="Your Email">
+
+        <input type="text" placeholder="Phone Number">
+
+        <textarea placeholder="Write Your Message"></textarea>
+
+        <button class="btn primary-btn" style="width:100%;">
+          Send Message
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h3>DIVYA</h3>
+
+    <p>Shuddhta Jo Dil Se Aaye</p>
+
+    <p style="margin-top:10px;">
+      © 2026 Divya Spices. All Rights Reserved.
+    </p>
+
+  </footer>
+
+  <!-- WHATSAPP -->
+
+  <a href="https://wa.me/919876543210" class="whatsapp">
+    💬
+  </a>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    /* ANNOUNCEMENT */
+
+    const announcements = [
+      "✨ No Artificial Colors or Preservatives ✨",
+      "🚚 Free Delivery on Orders Above ₹499 🚚",
+      "🤝 Franchise & Distribution Opportunities Available 🤝",
+      "🌿 Premium Quality Indian Spices 🌿",
+      "❤️ Shuddhta Jo Dil Se Aaye ❤️"
+    ];
+
+    const announcementText =
+    document.getElementById("announcement-text");
+
+    function changeAnnouncement(){
+
+      const randomIndex =
+      Math.floor(Math.random() * announcements.length);
+
+      announcementText.style.opacity = 0;
+
+      setTimeout(() => {
+
+        announcementText.innerText =
+        announcements[randomIndex];
+
+        announcementText.style.opacity = 1;
+
+      },300);
+
+    }
+
+    setInterval(changeAnnouncement,3000);
+
+    /* MOBILE MENU */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const closeBtn = document.getElementById("closeBtn");
+    const overlay = document.getElementById("overlay");
+
+    menuBtn.onclick = () => {
+      mobileMenu.classList.add("active");
+      overlay.classList.add("active");
+    };
+
+    closeBtn.onclick = () => {
+      mobileMenu.classList.remove("active");
+      overlay.classList.remove("active");
+    };
+
+    overlay.onclick = () => {
+      mobileMenu.classList.remove("active");
+      overlay.classList.remove("active");
+    };
+
+    /* NAVBAR HIDE ON SCROLL */
+
+    let lastScroll = 0;
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+
+      const currentScroll = window.pageYOffset;
+
+      if(currentScroll > lastScroll){
+        navbar.classList.add("hide-nav");
+      } else{
+        navbar.classList.remove("hide-nav");
+      }
+
+      lastScroll = currentScroll;
+
+    });
 
   </script>
 
